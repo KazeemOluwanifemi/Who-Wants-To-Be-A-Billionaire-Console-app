@@ -1,29 +1,33 @@
-# Who Wants to Be a Millionaire
+# Who Wants to Be a Millionaire?
 
-This project is a recreation of the popular quiz game show "Who Wants to Be a Millionaire." The goal is to provide an engaging and interactive experience where players answer progressively harder questions to win virtual prizes.
+A browser-playable version of the Java quiz game. The Spring Boot app serves the game UI and API from one deployable service. The original console sources remain in `src/`.
 
-## Status
+## Run locally
 
-🚧 **Work in Progress** 🚧  
-This project is currently under active development. Features may be incomplete or subject to change.
+Requires Java 17 and Maven.
 
-## Features
+```sh
+mvn spring-boot:run
+```
 
-- Interactive question and answer gameplay
-- Score tracking
-- Withdraw Earnings
-- Lifelines (in progress)
-- Players Ranking(coming soon)
+Open <http://localhost:8080>.
 
-## Roadmap
+To build and run the executable JAR:
 
-- [x] **Swap Question Lifeline Functionality:** Players can swap out a question they find difficult for a new one.
-- [x] **Safety Net Functionality:** Implementation is in progress. Players will soon be able to secure a minimum guaranteed prize at certain milestones.
-- [x] **Withdraw Earnings:** Players can withdraw their earned cash prize through a random generated code.
-- [x] **50/50 Lifeline Functionality** Players can have 2 incorrect options removed if they are stuck on a question.
-- [ ] **Ask the crowd Lifeline Functionality** Players can ask the audience for an answer the a question they're stuck on
-- [ ] **Highest Player Ranking** Players can view who the highest player of all time is and the respective score   
+```sh
+mvn package
+java -jar target/millionaire-1.0.0.jar
+```
 
-## Contributing
+## Deploy on Render
 
-Contributions are welcome! Please open issues or submit pull requests to help improve the project.
+1. Sign in to Render and choose **New → Blueprint**.
+2. Connect this public GitHub repository.
+3. Render reads `render.yaml`, builds the Docker image, and deploys the web service.
+4. Open the generated `onrender.com` URL.
+
+The app listens on Render's `PORT` environment variable and exposes `/api/health` for health checks. You can also deploy the included `Dockerfile` on another Docker-capable host.
+
+## Notes
+
+Game sessions are held in memory and disappear when the service restarts. This first web version does not persist scores or provide a shared leaderboard.
