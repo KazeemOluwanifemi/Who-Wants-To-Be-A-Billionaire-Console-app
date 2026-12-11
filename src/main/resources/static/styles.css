@@ -1,0 +1,59 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #06132f;
+  color: #f5f7ff;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background: radial-gradient(ellipse at 50% 0, #153d84 0, #06132f 58%);
+}
+
+.game-shell { width: min(100%, 760px); }
+header, footer { text-align: center; }
+.eyebrow { color: #f6c64a; font-size: .75rem; font-weight: 800; letter-spacing: .24em; }
+h1 { margin: .4rem 0; font-size: clamp(2rem, 7vw, 3.6rem); line-height: 1.05; }
+h1 span { color: #f6c64a; }
+.intro { color: #bdc9e6; margin-bottom: 2rem; }
+
+.game-card {
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border: 1px solid #31528a;
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, #102b60, #091a3e);
+  box-shadow: 0 1.5rem 5rem #0008;
+}
+
+label { display: block; margin-bottom: .5rem; font-weight: 700; }
+.start-row { display: flex; gap: .75rem; }
+input, button { min-height: 3rem; border-radius: .65rem; font: inherit; }
+input { min-width: 0; flex: 1; padding: 0 .9rem; border: 1px solid #456397; color: white; background: #06132f; }
+button { cursor: pointer; border: 1px solid #5474a8; padding: .65rem 1rem; color: white; background: #16366d; font-weight: 700; }
+button:hover:not(:disabled) { background: #244b8d; }
+button:focus-visible, input:focus-visible { outline: 3px solid #f6c64a; outline-offset: 2px; }
+button:disabled { cursor: not-allowed; opacity: .65; }
+button.primary { color: #122347; background: #f6c64a; border-color: #f6c64a; }
+button.primary:hover:not(:disabled) { background: #ffda73; }
+
+.game-meta { display: flex; justify-content: space-between; gap: 1rem; color: #f6c64a; font-weight: 800; }
+h2 { margin: 1.5rem 0; font-size: clamp(1.25rem, 4vw, 1.8rem); line-height: 1.35; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.answer { text-align: left; min-height: 3.5rem; }
+#message { min-height: 1.5rem; color: #c9d5f1; font-weight: 600; }
+.error { color: #ff9a9a; min-height: 1rem; }
+footer { color: #aab8d5; font-size: .85rem; margin-top: 1.5rem; }
+a { color: #f6c64a; }
+
+@media (max-width: 520px) {
+  .start-row { flex-direction: column; }
+  .answers { grid-template-columns: 1fr; }
+  .game-meta { font-size: .9rem; }
+}
